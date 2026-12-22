@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import Sparkle from '../components/Sparkle.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { seo, site, waLink } from '../data/site';
+
+const reasons = [
+  { icon: 'package', text: "Stock disponible à Cotonou, sans attente d'import" },
+  { icon: 'repeat', text: 'Une gamme standard, identique à chaque réassort' },
+  { icon: 'layers', text: 'Vente en lots et en cartons, adaptée aux professionnels' },
+  { icon: 'message', text: 'Un interlocuteur joignable directement sur WhatsApp' },
+] as const;
+const how = ['Vous envoyez votre demande.', 'Nous vous envoyons un devis selon vos quantités.', 'Vous validez, nous préparons et livrons.'];
+---
+
+<Base title={seo.devis.title} description={seo.devis.description}>
+  <PageHeader
+    eyebrow="Devis"
+    title="Devenez revendeur Nimatextil"
+    text={`Boutique, revendeur, hôtel ou restaurant : dites-nous ce qu'il vous faut et en quelle quantité. Nous vous répondons avec un devis sous ${site.quoteDelay}.`}
+  />
+
+  <section class="py-12 sm:py-16">
+    <div class="container-site">
+      <h2 class="reveal text-2xl sm:text-3xl">Pourquoi nous</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          reasons.map((r) => (
+            <li class="reveal card flex flex-col gap-3 p-5">
+              <span class="grid h-11 w-11 place-items-center rounded-full bg-sable text-brun">
+                <Icon name={r.icon} size={20} />
+              </span>
+              <p class="font-medium text-cafe">{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal bg-ecru py-12 sm:py-16">
+    <div class="container-site">
+      <p class="eyebrow"><Sparkle />Comment ça marche</p>
+      <ol class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          how.map((h, i) => (
+            <li class="step bg-lin hover:bg-lin!">
+              <span class="step-num">{i + 1}</span>
+              <p class="self-center font-medium text-cafe">{h}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-brun py-14 sm:py-20" id="formulaire">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="reveal text-lin">
+        <h2 class="text-3xl text-ecru! sm:text-4xl">Votre demande de devis</h2>
+        <p class="mt-4 text-lg text-lin/90">
+          Les produits ajoutés depuis le catalogue sont déjà dans le formulaire. Il vous reste à indiquer vos quantités.
+        </p>
+        <a
+          href={waLink('Bonjour Nimatextil, je souhaite recevoir un devis.')}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-ocre underline-offset-4 hover:underline"
+        >
+          <Icon name="message" size={20} /> Plutôt WhatsApp ?
+        </a>
+      </div>
+      <div class="reveal">
+        <QuoteForm id="devis-page" />
+      </div>
+    </div>
+  </section>
+</Base>

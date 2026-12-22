@@ -1,0 +1,322 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Sparkle from '../components/Sparkle.astro';
+import Photo from '../components/Photo.astro';
+import rouleaux from '../assets/photos/rouleaux-tissu.jpg';
+import couture from '../assets/photos/couture.jpg';
+import ProductCard from '../components/ProductCard.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { seo, waLink } from '../data/site';
+import { byCategory, categories } from '../data/products';
+import { swatches } from '../data/collections';
+
+const arguments_ = [
+  'Stock disponible à Cotonou',
+  'Vente en lots et en cartons',
+  'Livraison rapide',
+  'Réassort identique',
+  'Confectionné au Bénin',
+];
+const tabs = [
+  { id: 'accessoires', label: 'Accessoires', text: 'Voiles pour la tête et foulards. Un large nuancier de coloris et des nouveautés à chaque saison.' },
+  { id: 'linge', label: 'Linge maison & pro', text: 'Draps et torchons résistants, en dimensions standard, pour hôtels, restaurants et revendeurs.' },
+] as const;
+const steps = [
+  { title: 'Sélection du tissu', text: 'Matières choisies pour leur tenue et leurs coloris.' },
+  { title: 'Coupe et couture', text: 'Dimensions standard, finitions soignées.' },
+  { title: 'Contrôle et conditionnement', text: 'Pliés, comptés et mis en lots, prêts à livrer.' },
+];
+const clients = ['Boutiques de mode modeste', 'Revendeurs au marché', 'Grossistes', "Hôtels et maisons d'hôtes", 'Restaurants et maquis'];
+const isDark = (hex: string) => ['#6B2E2A', '#2F4A3A', '#3B3F5C'].includes(hex);
+const first = swatches[0];
+---
+
+<Base title={seo.home.title} description={seo.home.description}>
+  <!-- 1. Bandeau principal -->
+  <section class="relative overflow-hidden">
+    <div class="container-site grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+      <div class="enter">
+        <p class="eyebrow" style="--i:0"><Sparkle />Fournisseur textile B2B · Cotonou</p>
+        <h1 class="mt-4 text-[2.4rem] sm:text-5xl lg:text-[3.9rem]" style="--i:1">
+          Confectionné au Bénin. Prêt pour vos{' '}<span class="sr-only">commandes.</span>
+          <strong
+            class="rotator text-ocre"
+            aria-hidden="true"
+            data-rotator
+            data-words="commandes|boutiques|hôtels|restaurants">commandes</strong
+          ><span aria-hidden="true">.</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed" style="--i:2">
+          Voiles, foulards, draps et torchons coupés et cousus dans notre atelier. Une gamme standard en stock, vendue
+          en lots aux professionnels.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--i:3">
+          <span data-magnet class="inline-flex"><a href="/devis" class="btn btn-primary w-full sm:w-auto">Demander un devis <Icon name="arrow-right" size={18} /></a></span>
+          <span data-magnet class="inline-flex"><a href="/catalogue" class="btn btn-outline w-full sm:w-auto">Voir le catalogue</a></span>
+        </div>
+      </div>
+
+      <div class="enter relative">
+        <div style="--i:2">
+          <Photo src={rouleaux} quality={60} alt="Rouleaux de tissu de toutes les couleurs rangés sur des étagères" ratio="5 / 4" class="shadow-[var(--shadow-haut)] lg:aspect-[4/5]!" rounded="rounded-[24px]" priority sizes="(min-width: 1024px) 560px, calc(100vw - 32px)" />
+        </div>
+        <div
+          class="absolute -bottom-4 left-4 flex items-center gap-2.5 rounded-full bg-ecru px-4 py-3 shadow-[var(--shadow-haut)] sm:left-6 lg:bottom-8 lg:-left-8"
+          style="--i:4"
+        >
+          <span class="relative flex h-3 w-3">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60"></span>
+            <span class="relative inline-flex h-3 w-3 rounded-full bg-ok"></span>
+          </span>
+          <span class="text-sm font-semibold text-cafe">En stock à Cotonou</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Bande défilante -->
+  <section class="marquee overflow-hidden bg-brun py-4 text-ecru" aria-label="Nos engagements">
+    <div class="marquee-track">
+      {
+        [0, 1].map((n) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={n === 1 ? 'true' : undefined}>
+            {arguments_.map((a) => (
+              <li class="flex items-center gap-6 pr-6 font-display text-lg font-bold whitespace-nowrap sm:text-xl">
+                {a}
+                <Sparkle size={16} class="text-ocre" />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 3. Notre gamme -->
+  <section class="reveal py-16 sm:py-24">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow"><Sparkle />Notre gamme</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl">Deux familles, un seul fournisseur</h2>
+        </div>
+        <div role="tablist" aria-label="Familles de produits" class="inline-flex self-start rounded-full bg-sable p-1.5" data-tabs>
+          {
+            tabs.map((t, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-controls={`panel-${t.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="tab"
+              >
+                {t.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        tabs.map((t, i) => (
+          <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} tabindex="0" class="mt-8">
+            <p class="max-w-2xl text-lg">{t.text}</p>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {byCategory(t.id).slice(0, 3).map((p) => <ProductCard product={p} />)}
+            </div>
+          </div>
+        ))
+      }
+
+      <a href="/catalogue" class="link-arrow mt-8">Voir tout le catalogue <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+
+  <!-- 4. Nouvelle collection -->
+  <section class="reveal bg-ecru py-16 sm:py-24">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <span class="pill pill-ocre"><Sparkle size={12} class="text-cafe" />Nouvelle collection</span>
+        <h2 class="mt-4 text-3xl sm:text-4xl">Voiles [NOM DE LA SAISON]</h2>
+        <p class="mt-4 max-w-lg text-lg">
+          Les nouveaux coloris de la saison, disponibles en lots. Touchez une couleur pour la voir en grand.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3" role="group" aria-label="Choisir un coloris" data-swatches>
+          {
+            swatches.map((s, i) => (
+              <button
+                type="button"
+                class="grid h-14 w-14 place-items-center rounded-full border-2 border-transparent transition-transform duration-300 hover:scale-110 aria-pressed:border-brun"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                aria-label={s.name}
+                data-name={s.name}
+                data-hex={s.hex}
+                data-dark={isDark(s.hex) ? '1' : '0'}
+              >
+                <span class="block h-11 w-11 rounded-full shadow-inner ring-1 ring-black/10" style={`background:${s.hex}`} />
+              </button>
+            ))
+          }
+        </div>
+        <p class="mt-4 font-semibold text-cafe" aria-live="polite">Coloris : <span data-swatch-name>{first.name}</span></p>
+        <a
+          href={waLink(`Bonjour Nimatextil, je souhaite commander des voiles de la nouvelle collection, coloris ${first.name}.`)}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary mt-6"
+          data-swatch-cta
+        >
+          Commander ce coloris <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+
+      <div
+        class="relative overflow-hidden rounded-[24px] shadow-[var(--shadow-haut)] transition-colors duration-500"
+        style={`aspect-ratio:4/3;background:${first.hex}`}
+        data-swatch-preview
+      >
+        <div
+          class="absolute inset-0 opacity-60"
+          style="background-image:repeating-linear-gradient(0deg,rgb(255 255 255/.06) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgb(0 0 0/.06) 0 1px,transparent 1px 6px)"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-ecru transition-colors duration-500"
+          data-swatch-text
+        >
+          <div>
+            <p class="text-xs font-semibold tracking-[0.12em] uppercase opacity-80">Aperçu du coloris</p>
+            <p class="font-display text-3xl font-extrabold sm:text-4xl" data-swatch-big>{first.name}</p>
+          </div>
+          <Sparkle size={28} class="opacity-80" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. L'atelier -->
+  <section class="reveal py-16 sm:py-24">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <Photo src={couture} alt="Couturière de l'atelier assemblant une pièce de tissu blanc à la machine" ratio="4 / 3" rounded="rounded-[24px]" class="order-last lg:order-first" />
+      <div>
+        <p class="eyebrow"><Sparkle />L'atelier</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl">Du rouleau à votre commande</h2>
+        <p class="mt-4 text-lg">Le tissu arrive en rouleaux. Tout le reste se fait ici, à Cotonou, par notre équipe.</p>
+        <ol class="mt-6 space-y-1">
+          {
+            steps.map((s, i) => (
+              <li class="step -mx-3">
+                <span class="step-num">{i + 1}</span>
+                <div>
+                  <h3 class="text-lg">{s.title}</h3>
+                  <p class="mt-1">{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a href="/atelier" class="link-arrow mt-4">Découvrir l'atelier <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Nos clients -->
+  <section class="reveal border-y border-trait/60 bg-ecru py-14 sm:py-20">
+    <div class="container-site text-center">
+      <h2 class="text-3xl sm:text-4xl">Ils se fournissent chez nous</h2>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3">
+        {clients.map((c) => <li class="client-tag">{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Appel à l'action -->
+  <section class="bg-brun py-16 sm:py-24" id="devis">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div class="reveal text-lin lg:sticky lg:top-28">
+        <p class="eyebrow text-ocre!"><Sparkle />Devis gratuit</p>
+        <h2 class="mt-3 text-3xl text-ecru! sm:text-5xl">Devenez revendeur Nimatextil</h2>
+        <p class="mt-5 max-w-md text-lg text-lin/90">
+          Dites-nous ce qu'il vous faut et en quelle quantité. Nous vous répondons avec un devis.
+        </p>
+        <a
+          href={waLink('Bonjour Nimatextil, je souhaite recevoir un devis.')}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-ocre underline-offset-4 hover:underline"
+        >
+          <Icon name="message" size={20} /> Plutôt WhatsApp ?
+        </a>
+      </div>
+      <div class="reveal">
+        <QuoteForm id="devis-accueil" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Onglets de la gamme (role=tablist, flèches gauche/droite).
+  const tablist = document.querySelector<HTMLElement>('[data-tabs]');
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (dir) {
+          e.preventDefault();
+          select(tabs[(i + dir + tabs.length) % tabs.length], true);
+        }
+      });
+    });
+  }
+
+  // Nuancier : l'aperçu prend la couleur choisie.
+  import { waLink } from '../data/site';
+  const group = document.querySelector<HTMLElement>('[data-swatches]');
+  const preview = document.querySelector<HTMLElement>('[data-swatch-preview]');
+  if (group && preview) {
+    const nameEl = document.querySelector<HTMLElement>('[data-swatch-name]')!;
+    const big = document.querySelector<HTMLElement>('[data-swatch-big]')!;
+    const text = document.querySelector<HTMLElement>('[data-swatch-text]')!;
+    const cta = document.querySelector<HTMLAnchorElement>('[data-swatch-cta]')!;
+    group.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const { name = '', hex = '', dark } = btn.dataset;
+        preview.style.background = hex;
+        nameEl.textContent = name;
+        big.textContent = name;
+        text.style.color = dark === '1' ? 'var(--color-ecru)' : 'var(--color-cafe)';
+        cta.href = waLink(`Bonjour Nimatextil, je souhaite commander des voiles de la nouvelle collection, coloris ${name}.`);
+      });
+    });
+  }
+
+  // GSAP (mot animé, boutons aimantés) : chargé après le rendu, jamais en mouvement réduit.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const load = () =>
+      import('../scripts/hero').then(({ initRotator, initMagnets }) => {
+        const el = document.querySelector<HTMLElement>('[data-rotator]');
+        if (el) initRotator(el);
+        initMagnets();
+      });
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+    else setTimeout(load, 600);
+  }
+</script>

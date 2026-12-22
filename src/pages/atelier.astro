@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import Sparkle from '../components/Sparkle.astro';
+import Photo from '../components/Photo.astro';
+import rouleaux from '../assets/photos/rouleaux-tissu.jpg';
+import couture from '../assets/photos/couture.jpg';
+import { seo } from '../data/site';
+
+const steps = [
+  { title: 'Sélection du tissu', text: 'Nous choisissons des matières pour leur tenue, leur toucher et la richesse de leurs coloris.' },
+  { title: 'Coupe', text: "Chaque pièce est coupée aux dimensions standard de notre gamme, pour une régularité d'une commande à l'autre." },
+  { title: 'Couture et finitions', text: 'Ourlets, coutures et finitions sont réalisés dans notre atelier.' },
+  { title: 'Contrôle et conditionnement', text: 'Chaque lot est vérifié, plié, compté et emballé, prêt à livrer.' },
+];
+const commitments = [
+  { icon: 'repeat', title: 'Qualité constante', text: 'Le même produit à chaque réassort.' },
+  { icon: 'package', title: 'Stock local', text: "Pas d'attente d'import." },
+  { icon: 'users', title: 'Emploi local', text: 'Une équipe de confection basée à Cotonou.' },
+] as const;
+---
+
+<Base title={seo.atelier.title} description={seo.atelier.description}>
+  <PageHeader
+    eyebrow="L'atelier"
+    title="Du rouleau à votre commande"
+    text="Notre tissu est importé, mais tout ce qui fait la qualité d'un produit fini se passe ici, à Cotonou : la coupe, la couture, les finitions et le contrôle."
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <Photo src={couture} alt="Couturière de l'atelier assemblant une pièce de tissu blanc à la machine" ratio="4 / 3" rounded="rounded-[24px]" class="reveal" />
+      <div class="reveal">
+        <p class="eyebrow"><Sparkle />Notre histoire</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl">Un fournisseur proche, réactif et fiable</h2>
+        <p class="mt-5 text-lg leading-relaxed">
+          Nimatextil est né d'un constat simple : les professionnels béninois ont besoin d'un fournisseur textile
+          proche, réactif et fiable. Plutôt que d'attendre un conteneur ou de commander à l'étranger, nos clients
+          trouvent chez nous une gamme prête, en stock, confectionnée par une équipe locale. [À PERSONNALISER]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal bg-ecru py-14 sm:py-20">
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <p class="eyebrow"><Sparkle />Les étapes</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl">Quatre étapes, une seule équipe</h2>
+        <Photo src={rouleaux} quality={60} alt="Rouleaux de tissu de toutes les couleurs rangés sur des étagères" ratio="4 / 3" rounded="rounded-[24px]" class="mt-8 hidden lg:grid" />
+      </div>
+      <ol class="space-y-2">
+        {
+          steps.map((s, i) => (
+            <li class="step -mx-3 hover:bg-lin!">
+              <span class="step-num">{i + 1}</span>
+              <div>
+                <h3 class="text-xl">{s.title}</h3>
+                <p class="mt-1.5 leading-relaxed">{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20">
+    <div class="container-site">
+      <h2 class="reveal text-3xl sm:text-4xl">Nos engagements</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          commitments.map((c) => (
+            <li class="reveal card card-hover p-6 sm:p-8">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-sable text-brun">
+                <Icon name={c.icon} size={22} />
+              </span>
+              <h3 class="mt-5 text-xl">{c.title}</h3>
+              <p class="mt-2">{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="reveal mt-12 flex flex-col gap-3 sm:flex-row">
+        <a href="/devis" class="btn btn-primary">Demander un devis <Icon name="arrow-right" size={18} /></a>
+        <a href="/catalogue" class="btn btn-outline">Voir le catalogue</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+---
+
+<a
+  href={waLink('Bonjour Nimatextil, ')}
+  target="_blank"
+  rel="noopener"
+  aria-label="Écrire à Nimatextil sur WhatsApp"
+  class="fab-halo fixed right-4 bottom-4 z-50 isolate grid h-[60px] w-[60px] place-items-center rounded-full bg-ocre text-cafe shadow-[var(--shadow-haut)] transition-transform duration-300 hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
+>
+  <Icon name="message" size={28} />
+</a>

@@ -1,0 +1,19 @@
+---
+import Sparkle from './Sparkle.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  text?: string;
+}
+const { eyebrow, title, text } = Astro.props;
+---
+
+<section class="border-b border-trait/50">
+  <div class="container-site enter py-12 sm:py-16 lg:py-20">
+    <p class="eyebrow" style="--i:0"><Sparkle />{eyebrow}</p>
+    <h1 class="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl" style="--i:1">{title}</h1>
+    {text && <p class="mt-5 max-w-2xl text-lg leading-relaxed" style="--i:2">{text}</p>}
+    <div style="--i:3"><slot /></div>
+  </div>
+</section>

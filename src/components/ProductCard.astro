@@ -1,0 +1,28 @@
+---
+import Placeholder from './Placeholder.astro';
+import Icon from './Icon.astro';
+import { categories, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  headingLevel?: 'h3' | 'h2';
+}
+const { product, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article class="card card-hover group relative flex h-full flex-col" data-category={product.category}>
+  <Placeholder label={product.photo} ratio="4 / 3" rounded="rounded-none" />
+  <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="pill pill-line">{categories[product.category].label}</span>
+      <span class="pill bg-sable text-brun"><span class="h-2 w-2 rounded-full bg-ok"></span>{product.disponibilite}</span>
+    </div>
+    <H class="text-xl">
+      <a href={`/catalogue/${product.slug}`} class="after:absolute after:inset-0 after:content-['']">{product.name}</a>
+    </H>
+    <p class="text-[0.95rem] leading-relaxed">{product.short}</p>
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-ocre-texte">
+      Voir la fiche <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
+    </span>
+  </div>
+</article>

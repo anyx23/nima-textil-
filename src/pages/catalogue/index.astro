@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { seo } from '../../data/site';
+import { products, categories } from '../../data/products';
+
+const filters = [
+  { id: 'tout', label: 'Tout' },
+  { id: 'accessoires', label: 'Accessoires' },
+  { id: 'linge', label: 'Linge' },
+];
+---
+
+<Base title={seo.catalogue.title} description={seo.catalogue.description}>
+  <PageHeader
+    eyebrow="Catalogue"
+    title="Notre catalogue"
+    text="Une gamme standard, toujours la même d'une commande à l'autre. Choisissez vos produits, indiquez vos quantités, nous vous envoyons un devis."
+  >
+    <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-sable px-4 py-2 text-sm font-medium text-cafe">
+      <Icon name="list" size={16} /> Les prix sont communiqués sur devis, selon les quantités commandées.
+    </p>
+  </PageHeader>
+
+  <section class="py-12 sm:py-16">
+    <div class="container-site">
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          Object.entries(categories).map(([id, c]) => (
+            <div class="reveal rounded-[20px] border border-trait/70 p-5 sm:p-6">
+              <h2 class="text-xl">{id === 'accessoires' ? 'Voiles et foulards' : 'Draps et torchons'}</h2>
+              <p class="mt-2">{c.intro}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 inline-flex rounded-full bg-sable p-1.5" role="group" aria-label="Filtrer les produits" data-filters>
+        {
+          filters.map((f, i) => (
+            <button type="button" class="tab" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+        {
+          products.map((p) => (
+            <li data-category={p.category}>
+              <ProductCard product={p} headingLevel="h2" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-grid] > li');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  group?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      group.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let n = 0;
+      items.forEach((li) => {
+        const show = f === 'tout' || li.dataset.category === f;
+        li.hidden = !show;
+        if (show) n++;
+      });
+      if (status) status.textContent = `${n} produit(s) affiché(s)`;
+    });
+  });
+</script>

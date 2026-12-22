@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import Sparkle from '../components/Sparkle.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { seo, waLink } from '../data/site';
+import { collections } from '../data/collections';
+---
+
+<Base title={seo.collections.title} description={seo.collections.description}>
+  <PageHeader
+    eyebrow="Collections"
+    title="Nos collections"
+    text="À chaque saison, de nouveaux coloris de voiles et de foulards. Réservez vos lots tôt pour être servis avant la forte demande."
+  />
+
+  <section class="py-12 sm:py-16">
+    <div class="container-site grid gap-8 md:grid-cols-2">
+      {
+        collections.map((c) => (
+          <article class="reveal card card-hover flex flex-col">
+            <Placeholder label={`Photo collection ${c.name}`} ratio="16 / 10" rounded="rounded-none">
+              <span class={`pill absolute top-4 left-4 z-[2] ${c.status === 'nouvelle' ? 'pill-ocre' : 'pill-brun'}`}>
+                {c.status === 'nouvelle' ? <><Sparkle size={12} />Nouvelle collection</> : 'Bientôt disponible'}
+              </span>
+            </Placeholder>
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
+              <h2 class="text-2xl sm:text-3xl">Collection {c.name}</h2>
+              <p class="mt-3">
+                {c.colorCount} nouveaux coloris pensés pour {c.occasion}. Disponibles en lots dès le {c.date}.
+              </p>
+              <ul class="mt-5 flex gap-2" aria-label="Aperçu des coloris">
+                {c.swatches.map((hex) => (
+                  <li class="h-8 w-8 rounded-full ring-1 ring-black/10" style={`background:${hex}`} />
+                ))}
+              </ul>
+              <a
+                href={waLink(`Bonjour Nimatextil, je souhaite réserver des lots de la collection ${c.name}.`)}
+                target="_blank"
+                rel="noopener"
+                class={`btn mt-6 self-start ${c.status === 'nouvelle' ? 'btn-primary' : 'btn-outline'}`}
+              >
+                Réserver mes lots <Icon name="arrow-right" size={18} />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="reveal pb-16 sm:pb-24">
+    <div class="container-site">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-brun p-8 sm:p-10 md:flex-row md:items-center">
+        <div>
+          <h2 class="text-2xl text-ecru! sm:text-3xl">Ne ratez pas les prochaines collections.</h2>
+          <p class="mt-2 text-lg text-lin/90">Recevez nos nouveautés sur WhatsApp.</p>
+        </div>
+        <a
+          href={waLink('Bonjour Nimatextil, je souhaite être prévenu des prochaines collections.')}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary shrink-0"
+        >
+          <Icon name="bell" size={18} /> Être prévenu
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

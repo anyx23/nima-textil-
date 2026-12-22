@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Sparkle from '../components/Sparkle.astro';
+---
+
+<Base title="Page introuvable — Nimatextil" description="Cette page n'existe pas ou a été déplacée." noindex>
+  <section class="py-20 sm:py-32">
+    <div class="container-site enter text-center">
+      <Sparkle size={48} class="text-ocre" />
+      <h1 class="mt-6 text-5xl sm:text-7xl" style="--i:1">404</h1>
+      <p class="mx-auto mt-4 max-w-md text-lg" style="--i:2">Cette page n'existe pas ou a été déplacée.</p>
+      <a href="/" class="link-arrow mt-6 justify-center" style="--i:3">Retour à l'accueil <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+</Base>

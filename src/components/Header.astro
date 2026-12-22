@@ -1,0 +1,96 @@
+---
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-40 border-b border-trait/50 bg-lin/90 backdrop-blur-md" data-header>
+  <div class="container-site flex h-[72px] items-center justify-between gap-4">
+    <a href="/" class="flex min-h-11 items-center gap-2.5" aria-label="Nimatextil, accueil">
+      <img src="/logo-mark.webp" alt="" width="44" height="44" class="h-11 w-11 rounded-full ring-1 ring-trait" />
+      <span class="font-display text-[1.05rem] font-extrabold tracking-[0.08em] text-brun">NIMATEXTIL</span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="nav-link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/devis" class="btn btn-primary btn-sm relative hidden sm:inline-flex">
+        Demander un devis
+        <span
+          data-quote-count
+          hidden
+          class="absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-brun px-1.5 text-xs font-bold text-ecru"
+          aria-label="produits dans votre demande"></span>
+      </a>
+      <button
+        type="button"
+        class="grid h-11 w-11 place-items-center rounded-full text-brun hover:bg-sable lg:hidden"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        data-burger
+      >
+        <span data-icon-open><Icon name="menu" size={24} /></span>
+        <span data-icon-close hidden><Icon name="x" size={24} /></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-mobile" aria-label="Navigation mobile" class="border-t border-trait/50 bg-lin lg:hidden" hidden data-menu>
+    <ul class="container-site flex flex-col py-3">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="flex min-h-12 items-center justify-between border-b border-trait/40 font-display text-lg font-bold text-brun"
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+              <Icon name="arrow-right" size={18} class="text-ocre-texte" />
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-4 pb-2">
+        <a href="/devis" class="btn btn-primary w-full">Demander un devis</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (burger && menu) {
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      menu.hidden = !open;
+      burger.querySelector<HTMLElement>('[data-icon-open]')!.hidden = open;
+      burger.querySelector<HTMLElement>('[data-icon-close]')!.hidden = !open;
+    };
+    burger.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

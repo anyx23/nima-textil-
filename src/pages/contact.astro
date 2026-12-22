@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { seo, site, waLink } from '../data/site';
+
+const rows = [
+  { icon: 'map-pin', label: 'Adresse', value: site.address },
+  { icon: 'message', label: 'WhatsApp', value: site.whatsappDisplay, href: waLink(), external: true },
+  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'clock', label: 'Horaires', value: site.hours },
+  { icon: 'truck', label: 'Livraison', value: site.delivery },
+] as const;
+---
+
+<Base title={seo.contact.title} description={seo.contact.description}>
+  <PageHeader
+    eyebrow="Contact"
+    title="Nous contacter"
+    text="Une question sur un produit, un stock ou une livraison ? Notre équipe vous répond."
+  >
+    <a href={waLink('Bonjour Nimatextil, ')} target="_blank" rel="noopener" class="btn btn-primary mt-8">
+      <Icon name="message" size={18} /> Écrire sur WhatsApp
+    </a>
+  </PageHeader>
+
+  <section class="py-12 sm:py-16">
+    <div class="container-site grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <ul class="reveal card divide-y divide-trait/60">
+        {
+          rows.map((r) => (
+            <li class="flex items-start gap-4 p-5 sm:p-6">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sable text-brun">
+                <Icon name={r.icon} size={20} />
+              </span>
+              <div>
+                <p class="text-xs font-semibold tracking-[0.12em] text-ocre-texte uppercase">{r.label}</p>
+                {'href' in r ? (
+                  <a
+                    href={r.href}
+                    class="mt-1 inline-block font-medium text-cafe underline-offset-2 hover:underline"
+                    {...('external' in r ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {r.value}
+                  </a>
+                ) : (
+                  <p class="mt-1 font-medium text-cafe">{r.value}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="reveal">
+        <a href={site.mapsUrl} target="_blank" rel="noopener" class="group block" aria-label="Ouvrir notre adresse dans Google Maps">
+          <Placeholder label="Plan d'accès" ratio="4 / 3" rounded="rounded-[24px]" class="card-hover">
+            <span class="absolute right-4 bottom-4 z-[2] inline-flex items-center gap-2 rounded-full bg-ecru px-4 py-2.5 text-sm font-semibold text-brun shadow-[var(--shadow-doux)] transition-transform group-hover:-translate-y-0.5">
+              <Icon name="map-pin" size={16} /> Ouvrir dans Google Maps <Icon name="external" size={14} />
+            </span>
+          </Placeholder>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

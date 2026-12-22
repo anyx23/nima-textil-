@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import Sparkle from '../../components/Sparkle.astro';
+import { products, categories, type Product } from '../../data/products';
+import { waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3);
+
+const specs = [
+  { label: 'Dimensions', value: product.dimensions },
+  { label: 'Matière', value: product.matiere },
+  { label: 'Coloris disponibles', value: product.coloris.join(', ') },
+  { label: 'Conditionnement', value: product.conditionnement },
+  { label: 'Minimum de commande', value: product.minimum },
+  { label: 'Disponibilité', value: product.disponibilite },
+  { label: 'Entretien', value: product.entretien },
+];
+---
+
+<Base
+  title={`${product.name} — Nimatextil`}
+  description={`${product.name} en gamme standard, confectionné au Bénin. Vendu en lots aux professionnels, prix sur devis.`}
+>
+  <div class="container-site pt-6">
+    <nav aria-label="Fil d'Ariane" class="text-sm">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/catalogue" class="inline-flex min-h-11 items-center gap-1.5 font-medium text-ocre-texte hover:underline"><Icon name="arrow-left" size={16} />Catalogue</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-cafe">{product.name}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="py-8 sm:py-12">
+    <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="enter">
+        <div style="--i:0"><Placeholder label={product.photo} ratio="1 / 1" rounded="rounded-[24px]" /></div>
+      </div>
+
+      <div class="enter">
+        <p class="eyebrow" style="--i:0"><Sparkle />{categories[product.category].label}</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl" style="--i:1">{product.name}</h1>
+        <p class="mt-4 text-lg leading-relaxed" style="--i:2">{product.short}</p>
+
+        <div style="--i:3">
+          <span class="pill mt-5 bg-sable text-cafe"><span class="h-2 w-2 rounded-full bg-ok"></span>{product.disponibilite}</span>
+
+          <dl class="mt-6 divide-y divide-trait/60 rounded-[20px] border border-trait/70 bg-ecru">
+            {
+              specs.map((s) => (
+                <div class="grid grid-cols-[minmax(0,10rem)_1fr] gap-4 px-5 py-3.5">
+                  <dt class="text-sm font-semibold text-cafe">{s.label}</dt>
+                  <dd class="text-sm">{s.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p class="mt-4 text-sm">Prix communiqué sur devis, selon les quantités commandées.</p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-add
+              data-slug={product.slug}
+              data-name={product.name}
+            >
+              <span data-add-label class="inline-flex items-center gap-2"><Icon name="plus" size={18} />Ajouter à ma demande de devis</span>
+              <span data-added-label hidden class="inline-flex items-center gap-2"><Icon name="check" size={18} />Ajouté à votre demande</span>
+            </button>
+            <a
+              href={waLink(`Bonjour Nimatextil, je souhaite un devis pour : ${product.name}.`)}
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"><Icon name="message" size={18} />Demander sur WhatsApp</a
+            >
+          </div>
+          <p class="mt-3 text-sm" data-added-note hidden aria-live="polite">
+            <a href="/devis#formulaire" class="font-semibold text-ocre-texte underline underline-offset-2">Voir ma demande de devis</a>{' '}ou continuez à ajouter des produits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="reveal border-t border-trait/50 py-14 sm:py-20">
+        <div class="container-site">
+          <h2 class="text-2xl sm:text-3xl">Dans la même famille</h2>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => <ProductCard product={p} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  import { addToQuote, isInQuote } from '../../scripts/quote-list';
+  const btn = document.querySelector<HTMLButtonElement>('[data-add]');
+  if (btn) {
+    const { slug = '', name = '' } = btn.dataset;
+    const note = document.querySelector<HTMLElement>('[data-added-note]')!;
+    const render = () => {
+      const added = isInQuote(slug);
+      btn.querySelector<HTMLElement>('[data-add-label]')!.hidden = added;
+      btn.querySelector<HTMLElement>('[data-added-label]')!.hidden = !added;
+      btn.setAttribute('aria-pressed', String(added));
+      note.hidden = !added;
+    };
+    render();
+    btn.addEventListener('click', () => {
+      addToQuote({ slug, name });
+      render();
+    });
+  }
+</script>

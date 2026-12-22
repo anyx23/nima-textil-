@@ -1,0 +1,27 @@
+---
+// Étincelle à 8 branches (motif signature) : 4 grandes branches, 4 diagonales plus courtes.
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 14, class: className = '' } = Astro.props;
+
+const points: string[] = [];
+for (let i = 0; i < 16; i++) {
+  const angle = (Math.PI / 8) * i - Math.PI / 2;
+  const r = i % 2 === 1 ? 2.4 : i % 4 === 0 ? 12 : 7.2;
+  points.push(`${(12 + r * Math.cos(angle)).toFixed(2)},${(12 + r * Math.sin(angle)).toFixed(2)}`);
+}
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['sparkle inline-block shrink-0', className]}
+>
+  <polygon points={points.join(' ')} fill="currentColor"></polygon>
+</svg>
