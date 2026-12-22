@@ -1,5 +1,5 @@
 ---
-import Placeholder from './Placeholder.astro';
+import ProductPhoto from './ProductPhoto.astro';
 import Icon from './Icon.astro';
 import { categories, type Product } from '../data/products';
 
@@ -11,7 +11,7 @@ const { product, headingLevel: H = 'h3' } = Astro.props;
 ---
 
 <article class="card card-hover group relative flex h-full flex-col" data-category={product.category}>
-  <Placeholder label={product.photo} ratio="4 / 3" rounded="rounded-none" />
+  <ProductPhoto product={product} ratio="4 / 3" rounded="rounded-none" />
   <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <div class="flex flex-wrap items-center gap-2">
       <span class="pill pill-line">{categories[product.category].label}</span>

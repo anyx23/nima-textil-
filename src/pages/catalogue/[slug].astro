@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
 import Sparkle from '../../components/Sparkle.astro';
@@ -45,7 +45,7 @@ const specs = [
   <section class="py-8 sm:py-12">
     <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="enter">
-        <div style="--i:0"><Placeholder label={product.photo} ratio="1 / 1" rounded="rounded-[24px]" /></div>
+        <div style="--i:0"><ProductPhoto product={product} ratio="1 / 1" rounded="rounded-[24px]" priority /></div>
       </div>
 
       <div class="enter">

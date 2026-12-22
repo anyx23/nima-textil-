@@ -1,5 +1,7 @@
-// Catalogue Nimatextil. Modifier ici pour mettre à jour le site (accueil, catalogue, fiches produit).
-// Les valeurs entre crochets restent à compléter.
+// Catalogue Nimatextil.
+// Les produits se modifient depuis le CMS (Pages CMS) : un fichier par produit dans src/content/produits/.
+// Ce fichier les charge et les met en forme pour le site (accueil, catalogue, fiches produit).
+import { getCollection } from 'astro:content';
 
 export type Category = 'accessoires' | 'linge';
 
@@ -17,8 +19,10 @@ export interface Product {
   minimum: string;
   disponibilite: string;
   entretien: string;
-  /** Étiquette de l'emplacement photo, en attendant les vraies photos. */
+  /** Étiquette de l'emplacement photo, affichée tant qu'il n'y a pas de vraie photo. */
   photo: string;
+  /** Chemin de la vraie photo (ex. /uploads/voile-uni.jpg), ajoutée depuis le CMS. */
+  image?: string;
 }
 
 export const categories: Record<Category, { label: string; intro: string }> = {
@@ -34,94 +38,25 @@ export const categories: Record<Category, { label: string; intro: string }> = {
   },
 };
 
-const TODO = '[À COMPLÉTER]';
-const STOCK = 'En stock à Cotonou';
+const entries = await getCollection('produits');
 
-export const products: Product[] = [
-  {
-    slug: 'voile-uni',
-    name: 'Voile uni',
-    category: 'accessoires',
-    short: 'Voile léger et couvrant, tombé fluide, pour un usage quotidien.',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: ['Bordeaux', 'Ocre', 'Sable', 'Vert forêt', 'Bleu nuit', 'Écru'],
-    conditionnement: 'Lot de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo voile uni',
-  },
-  {
-    slug: 'foulard-imprime',
-    name: 'Foulard imprimé',
-    category: 'accessoires',
-    short: '[DESCRIPTION COURTE À COMPLÉTER]',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: [TODO],
-    conditionnement: 'Lot de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo foulard imprimé',
-  },
-  {
-    slug: 'voile-de-saison',
-    name: 'Voile de saison',
-    category: 'accessoires',
-    short: 'Les coloris de la nouvelle collection, disponibles en lots.',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: ['Voir la collection en cours'],
-    conditionnement: 'Lot de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo voile de saison',
-  },
-  {
-    slug: 'drap',
-    name: 'Drap',
-    category: 'linge',
-    short: '[DESCRIPTION COURTE À COMPLÉTER]',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: [TODO],
-    conditionnement: 'Carton de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo drap',
-  },
-  {
-    slug: 'torchon',
-    name: 'Torchon',
-    category: 'linge',
-    short: '[DESCRIPTION COURTE À COMPLÉTER]',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: [TODO],
-    conditionnement: 'Carton de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo torchon',
-  },
-  {
-    slug: 'produit-linge',
-    name: '[PRODUIT LINGE À COMPLÉTER]',
-    category: 'linge',
-    short: '[DESCRIPTION COURTE À COMPLÉTER]',
-    dimensions: TODO,
-    matiere: TODO,
-    coloris: [TODO],
-    conditionnement: 'Carton de [X]',
-    minimum: TODO,
-    disponibilite: STOCK,
-    entretien: TODO,
-    photo: 'Photo linge',
-  },
-];
+export const products: Product[] = entries
+  .filter((e) => e.data.visible)
+  .sort((a, b) => a.data.ordre - b.data.ordre || a.data.nom.localeCompare(b.data.nom, 'fr'))
+  .map(({ id, data }) => ({
+    slug: id,
+    name: data.nom,
+    category: data.categorie,
+    short: data.description,
+    dimensions: data.dimensions,
+    matiere: data.matiere,
+    coloris: data.coloris,
+    conditionnement: data.conditionnement,
+    minimum: data.minimum,
+    disponibilite: data.disponibilite,
+    entretien: data.entretien,
+    photo: `Photo ${data.nom.toLowerCase()}`,
+    image: data.photo || undefined,
+  }));
 
 export const byCategory = (c: Category) => products.filter((p) => p.category === c);
