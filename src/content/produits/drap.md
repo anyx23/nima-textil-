@@ -1,15 +1,10 @@
 ---
-nom: "Drap"
+nom: Drap
 categorie: linge
-description: ""
-photo: ""
-dimensions: ""
-matiere: ""
-coloris: []
-conditionnement: "Carton de [X]"
-minimum: ""
-disponibilite: "En stock à Cotonou"
-entretien: ""
+matiere: coton
+conditionnement: Carton de 50
+minimum: "2"
+disponibilite: Bientôt disponible
 ordre: 40
 visible: true
 ---
