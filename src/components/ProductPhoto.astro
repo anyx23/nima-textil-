@@ -1,6 +1,6 @@
 ---
 // Photo d'un produit : la vraie photo ajoutée depuis le CMS si elle existe, sinon l'emplacement beige.
-import Placeholder from './Placeholder.astro';
+import CmsPhoto from './CmsPhoto.astro';
 import type { Product } from '../data/products';
 
 interface Props {
@@ -9,23 +9,7 @@ interface Props {
   rounded?: string;
   priority?: boolean;
 }
-const { product, ratio = '4 / 3', rounded = 'rounded-[20px]', priority = false } = Astro.props;
+const { product, ratio, rounded, priority } = Astro.props;
 ---
 
-{
-  product.image ? (
-    <div class:list={['ph', rounded]} style={`aspect-ratio:${ratio}`}>
-      <img
-        src={product.image}
-        alt={product.name}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchpriority={priority ? 'high' : 'auto'}
-        decoding="async"
-        class="ph-zoom h-full w-full object-cover"
-      />
-      <slot />
-    </div>
-  ) : (
-    <Placeholder label={product.photo} ratio={ratio} rounded={rounded}><slot /></Placeholder>
-  )
-}
+<CmsPhoto image={product.image} label={product.photo} alt={product.name} ratio={ratio} rounded={rounded} priority={priority}><slot /></CmsPhoto>

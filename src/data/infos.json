@@ -1,0 +1,38 @@
+{
+  "whatsapp_affiche": "+229 01 61 96 18 25",
+  "adresse": "",
+  "lien_maps": "https://maps.app.goo.gl/orSQhNcMJHi3mzcb8",
+  "email": "",
+  "horaires": "",
+  "livraison": "",
+  "delai_devis": "",
+  "facebook": "",
+  "instagram": "",
+  "tiktok": "https://www.tiktok.com/@nimat9407",
+  "nuancier": [
+    {
+      "nom": "Bordeaux",
+      "couleur": "#6B2E2A"
+    },
+    {
+      "nom": "Ocre",
+      "couleur": "#C8862E"
+    },
+    {
+      "nom": "Sable",
+      "couleur": "#D9C3A3"
+    },
+    {
+      "nom": "Vert forêt",
+      "couleur": "#2F4A3A"
+    },
+    {
+      "nom": "Bleu nuit",
+      "couleur": "#3B3F5C"
+    },
+    {
+      "nom": "Écru",
+      "couleur": "#EDE4D6"
+    }
+  ]
+}

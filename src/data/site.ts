@@ -1,23 +1,28 @@
-// Coordonnées de Nimatextil. Tout ce qui est entre crochets reste à compléter.
+// Coordonnées de Nimatextil, modifiables depuis le CMS (« Infos du site » = src/data/infos.json).
+// Un champ laissé vide s'affiche entre crochets, à compléter.
+import infos from './infos.json';
+
+const or = (v: string | undefined | null, fallback: string) => (v && v.trim()) || fallback;
+
 export const site = {
   name: 'Nimatextil',
   url: 'https://nimatextil.vercel.app', // [DOMAINE]
-  // Numéro WhatsApp au format international, chiffres seulement (indicatif 229 + 01XXXXXXXX).
-  whatsapp: '2290161961825',
-  whatsappDisplay: '+229 01 61 96 18 25',
-  address: '[ADRESSE], Cotonou, Bénin',
-  mapsUrl: 'https://maps.app.goo.gl/orSQhNcMJHi3mzcb8',
-  email: '[EMAIL]',
-  hours: '[JOURS ET HEURES]',
-  delivery: '[ZONE ET DÉLAIS]',
-  quoteDelay: '[DÉLAI]',
-  // Un réseau dont le lien est encore entre crochets n'est pas affiché.
+  // Lien WhatsApp : les chiffres du numéro affiché (ex. +229 01 61 96 18 25 → 2290161961825).
+  whatsapp: (infos.whatsapp_affiche ?? '').replace(/\D/g, ''),
+  whatsappDisplay: or(infos.whatsapp_affiche, '[NUMÉRO]'),
+  address: or(infos.adresse, '[ADRESSE]') + ', Cotonou, Bénin',
+  mapsUrl: or(infos.lien_maps, 'https://maps.google.com/?q=Cotonou'),
+  email: or(infos.email, '[EMAIL]'),
+  hours: or(infos.horaires, '[JOURS ET HEURES]'),
+  delivery: or(infos.livraison, '[ZONE ET DÉLAIS]'),
+  quoteDelay: or(infos.delai_devis, '[DÉLAI]'),
+  // Un réseau sans lien n'est pas affiché.
   socials: [
-    { label: 'Facebook', href: '[FACEBOOK]', icon: 'facebook' },
-    { label: 'Instagram', href: '[INSTAGRAM]', icon: 'instagram' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@nimat9407', icon: 'tiktok' },
+    { label: 'Facebook', href: or(infos.facebook, '[FACEBOOK]'), icon: 'facebook' as const },
+    { label: 'Instagram', href: or(infos.instagram, '[INSTAGRAM]'), icon: 'instagram' as const },
+    { label: 'TikTok', href: or(infos.tiktok, '[TIKTOK]'), icon: 'tiktok' as const },
   ],
-} as const;
+};
 
 export const nav = [
   { label: 'Catalogue', href: '/catalogue' },

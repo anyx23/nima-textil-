@@ -1,0 +1,32 @@
+---
+// Photo ajoutée depuis le CMS si elle existe, sinon l'emplacement beige avec son étiquette.
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  image?: string;
+  label: string;
+  alt?: string;
+  ratio?: string;
+  rounded?: string;
+  priority?: boolean;
+}
+const { image, label, alt = label, ratio = '4 / 3', rounded = 'rounded-[20px]', priority = false } = Astro.props;
+---
+
+{
+  image ? (
+    <div class:list={['ph', rounded]} style={`aspect-ratio:${ratio}`}>
+      <img
+        src={image}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        class="ph-zoom h-full w-full object-cover"
+      />
+      <slot />
+    </div>
+  ) : (
+    <Placeholder label={label} ratio={ratio} rounded={rounded}><slot /></Placeholder>
+  )
+}

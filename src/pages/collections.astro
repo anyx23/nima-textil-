@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import Sparkle from '../components/Sparkle.astro';
-import Placeholder from '../components/Placeholder.astro';
+import Picture from '../components/CmsPhoto.astro';
 import { seo, waLink } from '../data/site';
 import { collections } from '../data/collections';
 ---
@@ -20,11 +20,11 @@ import { collections } from '../data/collections';
       {
         collections.map((c) => (
           <article class="reveal card card-hover flex flex-col">
-            <Placeholder label={`Photo collection ${c.name}`} ratio="16 / 10" rounded="rounded-none">
+            <Picture image={c.image} label={`Photo collection ${c.name}`} ratio="16 / 10" rounded="rounded-none">
               <span class={`pill absolute top-4 left-4 z-[2] ${c.status === 'nouvelle' ? 'pill-ocre' : 'pill-brun'}`}>
                 {c.status === 'nouvelle' ? <><Sparkle size={12} />Nouvelle collection</> : 'Bientôt disponible'}
               </span>
-            </Placeholder>
+            </Picture>
             <div class="flex flex-1 flex-col p-6 sm:p-8">
               <h2 class="text-2xl sm:text-3xl">Collection {c.name}</h2>
               <p class="mt-3">

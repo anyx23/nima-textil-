@@ -1,4 +1,8 @@
-// Collections saisonnières. `status` : 'nouvelle' (Nouvelle collection) ou 'bientot' (Bientôt disponible).
+// Collections saisonnières et nuancier de l'accueil.
+// Modifiables depuis le CMS : « Collections » (src/content/collections/) et « Infos du site » (src/data/infos.json).
+import { getCollection } from 'astro:content';
+import infos from './infos.json';
+
 export interface Collection {
   slug: string;
   name: string;
@@ -7,53 +11,27 @@ export interface Collection {
   colorCount: string;
   date: string;
   swatches: string[];
+  /** Chemin de la photo ajoutée depuis le CMS (ex. /uploads/ramadan.jpg). */
+  image?: string;
 }
 
-export const collections: Collection[] = [
-  {
-    slug: 'ramadan',
-    name: 'Ramadan',
-    occasion: 'le Ramadan',
-    status: 'nouvelle', // [À CONFIRMER]
-    colorCount: '[X]',
-    date: '[DATE]',
-    swatches: ['#6B2E2A', '#C8862E', '#D9C3A3', '#EDE4D6'],
-  },
-  {
-    slug: 'tabaski',
-    name: 'Tabaski',
-    occasion: 'la Tabaski',
-    status: 'bientot',
-    colorCount: '[X]',
-    date: '[DATE]',
-    swatches: ['#2F4A3A', '#C8862E', '#EDE4D6', '#3B3F5C'],
-  },
-  {
-    slug: 'fetes',
-    name: 'Fêtes',
-    occasion: 'les fêtes de fin d’année',
-    status: 'bientot',
-    colorCount: '[X]',
-    date: '[DATE]',
-    swatches: ['#6B2E2A', '#3B3F5C', '#D9C3A3', '#C8862E'],
-  },
-  {
-    slug: 'mariages',
-    name: 'Mariages',
-    occasion: 'les mariages',
-    status: 'bientot',
-    colorCount: '[X]',
-    date: '[DATE]',
-    swatches: ['#EDE4D6', '#D9C3A3', '#C8862E', '#6B2E2A'],
-  },
-];
+const entries = await getCollection('collections');
+
+export const collections: Collection[] = entries
+  .filter((e) => e.data.visible)
+  .sort((a, b) => a.data.ordre - b.data.ordre || a.data.nom.localeCompare(b.data.nom, 'fr'))
+  .map(({ id, data }) => ({
+    slug: id,
+    name: data.nom,
+    occasion: data.occasion,
+    status: data.statut,
+    colorCount: data.nombre_coloris,
+    date: data.date,
+    swatches: data.coloris,
+    image: data.photo || undefined,
+  }));
 
 /** Nuancier de la nouvelle collection (accueil). */
-export const swatches = [
-  { name: 'Bordeaux', hex: '#6B2E2A' },
-  { name: 'Ocre', hex: '#C8862E' },
-  { name: 'Sable', hex: '#D9C3A3' },
-  { name: 'Vert forêt', hex: '#2F4A3A' },
-  { name: 'Bleu nuit', hex: '#3B3F5C' },
-  { name: 'Écru', hex: '#EDE4D6' },
-];
+export const swatches = (infos.nuancier ?? [])
+  .filter((s) => s && s.nom && s.couleur)
+  .map((s) => ({ name: s.nom, hex: s.couleur }));
