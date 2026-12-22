@@ -1,3 +1,6 @@
+# Configuration de Pages CMS (https://app.pagescms.org).
+# Définit ce qui est modifiable dans l'interface. Ne change pas la façon dont le site est construit.
+
 media:
   input: public/uploads
   output: /uploads
@@ -78,3 +81,116 @@ content:
         description: Décoche pour masquer le produit sans le supprimer.
         type: boolean
         default: true
+
+  - name: collections
+    label: Collections
+    type: collection
+    path: src/content/collections
+    filename: "{primary}.md"
+    view:
+      fields: [nom, statut, visible]
+      primary: nom
+    fields:
+      - name: nom
+        label: Nom de la collection
+        description: "Ex. : Ramadan (le site affiche « Collection Ramadan »)"
+        type: string
+        required: true
+      - name: occasion
+        label: Occasion
+        description: "Complète la phrase « … pensés pour ___ ». Ex. : le Ramadan"
+        type: string
+      - name: statut
+        label: Statut
+        type: select
+        default: bientot
+        options:
+          values:
+            - value: nouvelle
+              label: Nouvelle collection
+            - value: bientot
+              label: Bientôt disponible
+      - name: nombre_coloris
+        label: Nombre de nouveaux coloris
+        description: "Ex. : 8"
+        type: string
+      - name: date
+        label: Disponible dès le
+        description: "Ex. : 15 février 2027"
+        type: string
+      - name: photo
+        label: Photo
+        description: Photo horizontale de préférence, moins de 500 Ko.
+        type: image
+      - name: coloris
+        label: Pastilles de couleur
+        description: "Un code couleur par ligne. Ex. : #6B2E2A"
+        type: string
+        list: true
+      - name: ordre
+        label: Ordre d'affichage
+        description: Les plus petits nombres s'affichent en premier (10, 20, 30…).
+        type: number
+        default: 100
+      - name: visible
+        label: Visible sur le site
+        description: Décoche pour masquer la collection sans la supprimer.
+        type: boolean
+        default: true
+
+  - name: infos
+    label: Infos du site
+    type: file
+    path: src/data/infos.json
+    fields:
+      - name: whatsapp_affiche
+        label: Numéro WhatsApp
+        description: "Avec l'indicatif. Ex. : +229 01 61 96 18 25. Sert aussi pour tous les boutons WhatsApp du site."
+        type: string
+      - name: adresse
+        label: Adresse
+        description: "Sans la ville, elle est ajoutée toute seule. Ex. : Rue 123, quartier Ganhi"
+        type: string
+      - name: lien_maps
+        label: Lien Google Maps
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: horaires
+        label: Horaires
+        description: "Ex. : Lundi – samedi, 8h – 18h"
+        type: string
+      - name: livraison
+        label: Zone et délais de livraison
+        description: "Ex. : Cotonou et environs, sous 48 h"
+        type: string
+      - name: delai_devis
+        label: Délai de réponse aux devis
+        description: "Complète la phrase « Nous vous répondons avec un devis sous ___ ». Ex. : 24 h"
+        type: string
+      - name: facebook
+        label: Lien Facebook
+        description: Laisse vide pour ne pas afficher l'icône.
+        type: string
+      - name: instagram
+        label: Lien Instagram
+        description: Laisse vide pour ne pas afficher l'icône.
+        type: string
+      - name: tiktok
+        label: Lien TikTok
+        description: Laisse vide pour ne pas afficher l'icône.
+        type: string
+      - name: nuancier
+        label: Nuancier de l'accueil
+        description: Les pastilles cliquables de la section « Nouvelle collection ».
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom du coloris
+            type: string
+          - name: couleur
+            label: Code couleur
+            description: "Ex. : #6B2E2A"
+            type: string
