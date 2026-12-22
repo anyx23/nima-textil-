@@ -1,15 +1,9 @@
 ---
-nom: "Torchon"
+nom: Torchon
 categorie: linge
-description: ""
-photo: ""
-dimensions: ""
-matiere: ""
-coloris: []
-conditionnement: "Carton de [X]"
-minimum: ""
-disponibilite: "En stock à Cotonou"
-entretien: ""
+conditionnement: Carton de 50
+minimum: "5"
+disponibilite: Stock limité
 ordre: 50
 visible: true
 ---
