@@ -1,0 +1,80 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: produits
+    label: Produits
+    type: collection
+    path: src/content/produits
+    filename: "{primary}.md"
+    view:
+      fields: [nom, categorie, disponibilite, visible]
+      primary: nom
+    fields:
+      - name: nom
+        label: Nom du produit
+        type: string
+        required: true
+      - name: categorie
+        label: Famille
+        type: select
+        required: true
+        default: accessoires
+        options:
+          values:
+            - value: accessoires
+              label: Accessoires (voiles, foulards)
+            - value: linge
+              label: Linge maison & pro (draps, torchons)
+      - name: description
+        label: Description courte
+        description: Une ou deux phrases, affichées sur la carte et en haut de la fiche.
+        type: text
+      - name: photo
+        label: Photo
+        description: Photo carrée de préférence, en JPG ou WebP, moins de 500 Ko.
+        type: image
+      - name: dimensions
+        label: Dimensions
+        description: "Ex. : 180 × 70 cm"
+        type: string
+      - name: matiere
+        label: Matière
+        type: string
+      - name: coloris
+        label: Coloris disponibles
+        description: Un coloris par ligne.
+        type: string
+        list: true
+      - name: conditionnement
+        label: Conditionnement
+        description: "Ex. : Lot de 12 ou Carton de 50"
+        type: string
+      - name: minimum
+        label: Minimum de commande
+        description: "Ex. : 2 lots"
+        type: string
+      - name: disponibilite
+        label: Disponibilité
+        type: select
+        default: En stock à Cotonou
+        options:
+          values:
+            - En stock à Cotonou
+            - Stock limité
+            - Bientôt disponible
+            - En rupture
+      - name: entretien
+        label: Entretien
+        type: string
+      - name: ordre
+        label: Ordre d'affichage
+        description: Les plus petits nombres s'affichent en premier (10, 20, 30…).
+        type: number
+        default: 100
+      - name: visible
+        label: Visible sur le site
+        description: Décoche pour masquer le produit sans le supprimer.
+        type: boolean
+        default: true
